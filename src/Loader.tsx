@@ -101,6 +101,14 @@ export default function Loader() {
           <Shape filled />
         </g>
         <line x1="0" y1="230" x2="200" y2="230" stroke="rgba(255,255,255,0.4)" strokeWidth="1" />
+        <g clipPath="url(#built)">
+          <Worker x={38} y={151} begin={0.2} />
+          <Worker x={162} y={180} flip begin={0.5} />
+          <Worker x={106} y={72} begin={0.1} />
+          <Worker x={126} y={72} flip begin={0.4} />
+        </g>
+        <Worker x={10} y={230} begin={0.3} />
+        <Walker />
       </svg>
 
       <p className="mt-6 px-6 text-center text-sm text-stone-300">We build with passion, power and integrity.</p>
@@ -113,3 +121,43 @@ export default function Loader() {
   )
 }
 
+
+
+const STILL = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function Worker({ x, y, flip = false, begin = 0, carry = false }: { x: number; y: number; flip?: boolean; begin?: number; carry?: boolean }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip ? -1.2 : 1.2} 1.2)`}>
+      <line x1="-1.5" y1="-5" x2="-2.3" y2="0" stroke="#e7e5e4" strokeWidth="1.7" strokeLinecap="round" />
+      <line x1="1.5" y1="-5" x2="2.3" y2="0" stroke="#e7e5e4" strokeWidth="1.7" strokeLinecap="round" />
+      <rect x="-2.7" y="-11.2" width="5.4" height="6.6" rx="1.5" fill="#fafaf9" stroke="#0c0a09" strokeWidth="0.7" />
+      <circle cx="0" cy="-13.6" r="1.9" fill="#f5c9a0" stroke="#0c0a09" strokeWidth="0.5" />
+      <path d="M-2.5 -14a2.5 2.5 0 0 1 5 0z" fill="#facc15" stroke="#0c0a09" strokeWidth="0.5" />
+      <g transform="translate(2.2 -10)">
+        <g>
+          {!STILL && !carry && (
+            <animateTransform attributeName="transform" type="rotate" values="-60;25;-60" dur="0.8s" begin={`${begin}s`} repeatCount="indefinite" />
+          )}
+          <line x1="0" y1="0" x2="4.2" y2="0" stroke="#fafaf9" strokeWidth="1.6" strokeLinecap="round" />
+          {carry ? (
+            <rect x="-1" y="-2.6" width="9" height="1.4" fill="#a16207" />
+          ) : (
+            <rect x="3.6" y="-2" width="2.6" height="1.6" fill="#a8a29e" stroke="#0c0a09" strokeWidth="0.4" />
+          )}
+        </g>
+      </g>
+    </g>
+  )
+}
+
+function Walker() {
+  return (
+    <g transform={STILL ? 'translate(100 230)' : undefined}>
+      {!STILL && <animateTransform attributeName="transform" type="translate" values="34 230;166 230;34 230" dur="12s" repeatCount="indefinite" />}
+      <g>
+        {!STILL && <animateTransform attributeName="transform" type="scale" values="1 1;-1 1" keyTimes="0;0.5" calcMode="discrete" dur="12s" repeatCount="indefinite" />}
+        <Worker x={0} y={0} carry />
+      </g>
+    </g>
+  )
+}
