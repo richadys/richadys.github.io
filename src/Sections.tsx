@@ -7,6 +7,7 @@ const WHATSAPP = 'https://wa.me/233242530083'
 
 // Edit these: project name, a short description, and the photo in public/images
 const WORK = [
+  { kind: 'Design render', title: 'Twin Duplex with Garden', text: 'Contemporary twin duplex with glass balconies and a landscaped garden.', img: '/images/project-new.jpg' },
   { kind: 'Building construction', title: 'Buildings made to last', text: 'Residential, commercial and institutional buildings, from foundation to finishing.', img: '/images/project-1.jpg' },
   { kind: 'Civil and structural', title: 'Strong foundations and structures', text: 'Sound structural design and civil works built to last and to code.', img: '/images/project-2.jpg' },
   { kind: 'Project management', title: 'On time and on budget', text: 'We plan, schedule and supervise every stage so nothing slips.', img: '/images/project-3.jpg' },
