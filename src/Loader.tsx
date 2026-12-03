@@ -1,115 +1,100 @@
 import { useEffect, useState } from 'react'
 
-const DURATION = 3800 // milliseconds from 0 to 100
+const DURATION = 5000 // milliseconds from 0 to 100
 
-function grid(cols: number, rows: number, x0: number, y0: number, dx: number, dy: number, w: number, h: number) {
-  const out: [number, number, number, number][] = []
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) out.push([x0 + c * dx, y0 + r * dy, w, h])
-  return out
-}
-
-const WINDOWS = [
-  ...grid(3, 6, 68, 82, 24, 24, 14, 12),
-  ...grid(2, 3, 26, 162, 16, 22, 8, 10),
-  ...grid(2, 2, 148, 190, 16, 20, 8, 10),
+// Edit these: the three photos shown in order, from empty site to finished house
+const STAGES = [
+  { img: '/images/construction-1.jpg', label: 'Breaking ground' },
+  { img: '/images/construction-2.jpg', label: 'Raising the structure' },
+  { img: '/images/hero.jpg', label: 'Ready to live in' },
 ]
-
-function Shape({ filled }: { filled: boolean }) {
-  const body = filled ? { fill: '#f97316' } : { fill: 'none', stroke: 'rgba(255,255,255,0.3)', strokeWidth: 1 }
-  const win = filled ? { fill: '#1c1917' } : { fill: 'none', stroke: 'rgba(255,255,255,0.2)', strokeWidth: 0.8 }
-  return (
-    <g>
-      <rect x="60" y="70" width="80" height="160" {...body} />
-      <rect x="20" y="150" width="40" height="80" {...body} />
-      <rect x="140" y="180" width="40" height="50" {...body} />
-      <rect x="96" y="20" width="8" height="50" {...body} />
-      <rect x="56" y="20" width="104" height="6" {...body} />
-      <rect x="56" y="26" width="12" height="10" {...body} />
-      <rect x="145" y="26" width="1.5" height="26" {...body} />
-      <rect x="140" y="52" width="11" height="6" {...body} />
-      {WINDOWS.map(([x, y, w, h]) => (
-        <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} {...win} />
-      ))}
-    </g>
-  )
-}
 
 export default function Loader() {
   const [progress, setProgress] = useState(0)
   const [leaving, setLeaving] = useState(false)
   const [gone, setGone] = useState(false)
   const [logoMissing, setLogoMissing] = useState(false)
+  const [reduce] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const total = reduce ? 1200 : DURATION
     const start = performance.now()
     const timers: number[] = []
     let raf = 0
     const tick = (now: number) => {
       const t = Math.min((now - start) / total, 1)
-      const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2
-      setProgress(Math.round(eased * 100))
+      setProgress(Math.round(t * 100))
       if (t < 1) {
         raf = requestAnimationFrame(tick)
       } else {
-        timers.push(window.setTimeout(() => setLeaving(true), 500))
-        timers.push(window.setTimeout(() => setGone(true), 1300))
+        timers.push(window.setTimeout(() => setLeaving(true), 600))
+        timers.push(window.setTimeout(() => setGone(true), 1400))
       }
     }
     raf = requestAnimationFrame(tick)
     return () => {
       cancelAnimationFrame(raf)
-      timers.forEach(clearTimeout)
+      timers.forEach((id) => clearTimeout(id))
     }
-  }, [])
+  }, [reduce])
 
   useEffect(() => {
-    document.body.style.overflow = gone ? '' : 'hidden'
+    document.body.style.overflow = leaving ? '' : 'hidden'
     return () => {
       document.body.style.overflow = ''
     }
-  }, [gone])
+  }, [leaving])
 
   if (gone) return null
 
-  const top = 230 - (210 * progress) / 100
+  const stage = progress < 34 ? 0 : progress < 67 ? 1 : 2
 
   return (
     <div
       role="status"
-      aria-label={`Loading ${progress}%`}
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center transition-transform duration-700 ease-in-out ${leaving ? '-translate-y-full' : ''}`}
-      style={{ background: 'linear-gradient(180deg, #0c0a09 45%, #7c2d12 100%)' }}
+      aria-label="Loading JE Power Construction"
+      className={`fixed inset-0 z-[100] overflow-hidden bg-stone-950 text-white transition-transform duration-700 ease-in-out ${leaving ? '-translate-y-full' : ''}`}
     >
-      {!logoMissing ? (
-        <img src="/logo.png" alt="JE Power Construction" onError={() => setLogoMissing(true)} className="mb-6 h-16 w-auto" />
-      ) : (
-        <span className="mb-6 grid h-16 w-16 place-items-center rounded-sm bg-orange-500 font-display text-4xl font-extrabold text-white">
-          JE
-        </span>
+      <div className="absolute inset-0" style={{ transform: `scale(${1 + (reduce ? 0 : progress * 0.0009)})` }}>
+        {STAGES.map((s, i) => (
+          <img
+            key={s.img}
+            src={s.img}
+            alt=""
+            onError={(e) => (e.currentTarget.style.display = 'none')}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${i <= stage ? 'opacity-100' : 'opacity-0'}`}
+          />
+        ))}
+      </div>
+      <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/30 to-stone-950/40" />
+
+      {!logoMissing && (
+        <div className="absolute left-6 top-6 rounded-full bg-white/90 px-4 py-2">
+          <img src="/logo.png" alt="JE Power Construction" onError={() => setLogoMissing(true)} className="h-8 w-auto" />
+        </div>
       )}
 
-      <svg viewBox="0 0 200 240" className="h-56 w-auto" aria-hidden="true">
-        <defs>
-          <clipPath id="built">
-            <rect x="0" y={top} width="200" height={240 - top} />
-          </clipPath>
-        </defs>
-        <Shape filled={false} />
-        <g clipPath="url(#built)">
-          <Shape filled />
-        </g>
-        <line x1="0" y1="230" x2="200" y2="230" stroke="rgba(255,255,255,0.4)" strokeWidth="1" />
-      </svg>
+      <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-6xl items-end justify-between gap-6 px-6 pb-10">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-widest text-orange-400">JE Power Construction</p>
+          <div className="mt-3 grid">
+            {STAGES.map((s, i) => (
+              <h2
+                key={s.label}
+                className={`col-start-1 row-start-1 font-display text-4xl font-extrabold leading-tight transition-opacity duration-700 sm:text-7xl ${i === stage ? 'opacity-100' : 'opacity-0'}`}
+              >
+                {s.label}
+              </h2>
+            ))}
+          </div>
+          <p className="mt-3 max-w-sm text-stone-200">We build with passion, power and integrity.</p>
+        </div>
+        <span className="font-display text-5xl font-bold tabular-nums sm:text-7xl">{progress}%</span>
+      </div>
 
-      <p className="mt-6 px-6 text-center text-sm text-stone-300">We build with passion, power and integrity.</p>
-
-      <div className="absolute bottom-6 right-6 flex items-center gap-3 text-white">
-        <span className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-orange-500 motion-reduce:animate-none" />
-        <span className="font-display text-3xl font-bold tabular-nums">{progress}%</span>
+      <div className="absolute inset-x-0 bottom-0 h-1 bg-white/20">
+        <div className="h-full bg-orange-500" style={{ width: `${progress}%` }} />
       </div>
     </div>
   )
 }
-
