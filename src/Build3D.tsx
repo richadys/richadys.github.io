@@ -38,7 +38,7 @@ export function Build3D() {
     const read = () => {
       if (!box.current) return
       const r = box.current.getBoundingClientRect()
-      target = reduce ? 1 : clamp(-r.top / ((r.height - innerHeight) * 0.85))
+      target = reduce ? 1 : clamp(-r.top / (r.height - innerHeight))
     }
     read()
     addEventListener('scroll', read, { passive: true })
@@ -161,14 +161,14 @@ export function Build3D() {
   const stage = pct < 20 ? 0 : pct < 42 ? 1 : pct < 64 ? 2 : 3
 
   return (
-    <section ref={box} id="build" className="relative h-[190vh] bg-stone-900 px-5">
-      <div className="sticky top-20 mx-auto h-[68vh] max-w-5xl overflow-hidden rounded-3xl">
+    <section ref={box} id="build" className="relative h-[320vh] bg-stone-900">
+      <div className="sticky top-0 h-screen overflow-hidden">
         <canvas ref={cv} className="absolute inset-0 h-full w-full" aria-hidden="true" />
         <p className="sr-only">An animated 3D house that builds itself as you scroll.</p>
-        <div className="pointer-events-none relative mx-auto flex h-full max-w-6xl flex-col justify-between px-6 py-8">
+        <div className="pointer-events-none relative mx-auto flex h-full max-w-6xl flex-col justify-between px-5 py-24">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-orange-400">Watch it take shape</p>
-            <h2 className="mt-3 font-display text-4xl font-extrabold text-white sm:text-5xl">{pct >= 100 ? 'Finished' : STEPS[stage]}</h2>
+            <h2 className="mt-3 font-display text-5xl font-extrabold text-white sm:text-7xl">{STEPS[stage]}</h2>
             <p className="mt-3 max-w-xs text-stone-300">Keep scrolling and watch the house go up.</p>
           </div>
           <div className="flex items-end gap-6">
