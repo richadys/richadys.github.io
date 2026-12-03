@@ -22,7 +22,7 @@ const GROUPS = [
   {
     tab: 'Land and property',
     text: 'Survey, document and develop land, and find the right property.',
-    imgs: ['/images/project-3.jpg'],
+    imgs: ['/images/land-1.jpg', '/images/land-2.jpg'],
     items: ['Land surveying', 'Land documentation', 'Real estate development', 'Realtor'],
   },
   {
