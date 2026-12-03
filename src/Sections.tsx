@@ -65,7 +65,7 @@ const OPTIONS = [
   { label: 'Email', word: 'Write', text: EMAIL, cta: 'Send an email', href: `mailto:${EMAIL}` },
 ]
 
-export function ContactSection() {
+export function ContactSectionOld() {
   const [active, setActive] = useState(0)
   const [sent, setSent] = useState(false)
 
@@ -129,6 +129,71 @@ export function ContactSection() {
             <button type="submit" className="rounded-full bg-orange-500 py-3.5 font-semibold text-white hover:bg-orange-600 md:col-span-2">Send enquiry</button>
           </form>
         )}
+      </div>
+    </section>
+  )
+}
+
+// ===== Contact and social links (replaces the enquiry form) =====
+const FACEBOOK = ''
+const INSTAGRAM = ''
+const LINKEDIN = ''
+
+const ICON = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+
+const SOCIALS = [
+  { name: 'WhatsApp', href: WHATSAPP, d: <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /> },
+  { name: 'Facebook', href: FACEBOOK, d: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /> },
+  { name: 'Instagram', href: INSTAGRAM, d: <><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></> },
+  { name: 'LinkedIn', href: LINKEDIN, d: <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></> },
+].filter((s) => s.href)
+
+const REACH = [
+  { text: `Call ${PHONES[0]}`, href: `tel:${PHONES[0]}` },
+  { text: `Call ${PHONES[1]}`, href: `tel:${PHONES[1]}` },
+  { text: 'Chat on WhatsApp', href: WHATSAPP },
+  { text: EMAIL, href: `mailto:${EMAIL}` },
+]
+
+export function ContactSection() {
+  return (
+    <section id="contact" className="bg-stone-900 text-white">
+      <div className="mx-auto max-w-6xl px-5 py-20">
+        <p className="font-mono text-xs uppercase tracking-widest text-orange-400">Contact</p>
+        <h2 className="mt-3 font-display text-4xl font-bold sm:text-6xl">Let us build yours</h2>
+        <p className="mt-3 max-w-lg text-stone-300">Send your plans or photos and get a quick reply.</p>
+
+        <ul className="mt-10 space-y-4 text-lg">
+          {REACH.map((r) => (
+            <li key={r.text}>
+              <a href={r.href} className="group inline-flex items-center gap-3 hover:text-orange-400">
+                <svg viewBox="0 0 24 24" className="h-4 w-4 text-orange-500" aria-hidden="true" {...ICON} strokeWidth={3}><path d="M9 6l6 6-6 6" /></svg>
+                {r.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10 flex flex-wrap gap-4">
+          {SOCIALS.map((s) => (
+            <a
+              key={s.name}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={s.name}
+              className="grid h-12 w-12 place-items-center rounded-full border border-orange-500/60 text-orange-500 transition-colors hover:bg-orange-500 hover:text-white"
+            >
+              <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true" {...ICON}>{s.d}</svg>
+            </a>
+          ))}
+        </div>
+
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/15 pt-6 text-sm text-stone-400 sm:flex-row sm:items-center sm:justify-between">
+          <p>{ADDRESS}</p>
+          <p>&copy; {new Date().getFullYear()} JE Power Construction Company Limited. All rights reserved.</p>
+          <a href="#" className="text-orange-400 hover:text-orange-300">Back to top</a>
+        </div>
       </div>
     </section>
   )
