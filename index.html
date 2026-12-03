@@ -5,10 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>JE Power Construction Company Limited</title>
+    <script>
+      addEventListener('error', function (e) {
+        document.body.insertAdjacentHTML('afterbegin',
+          '<pre style="position:fixed;z-index:99999;inset:0;margin:0;padding:20px;background:#fff;color:#b91c1c;white-space:pre-wrap;overflow:auto">' +
+          'ERROR: ' + e.message + '\n' + (e.filename || '') + ':' + (e.lineno || '') + '\n\n' + ((e.error && e.error.stack) || '') + '</pre>')
+      })
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
