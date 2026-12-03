@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import Loader from './Loader'
-import { Build3D } from './Build3D'
 import { StackedProjects, ContactSection } from './Sections'
 
 const PHONES = ['0302409919', '0242530083']
@@ -268,7 +267,6 @@ export default function App() {
       <main>
         <Hero />
         <Marquee />
-        <Build3D />
         <Services />
         <About />
         <StackedProjects />
